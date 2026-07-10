@@ -1,0 +1,12 @@
+features_raw.csv
+features_clean.csv
+train_balanced.csv
+test.csv
+train_predictions.csv
+test_predictions.csv
+best_model.pkl
+feature_pipeline.pkl
+__pycache__/
+*.zip
+Main_code_file.zip
+DS203-2025-S2-E5-Project-Data/
