@@ -122,6 +122,16 @@ All models wrapped in `Pipeline(StandardScaler → Classifier)`.
 - **Macro AUC:** 0.9947
 - **K-Fold Accuracy:** 97.47% ± 0.55%
 
+<p align="center">
+  <img src="results/roc_all_models.png" width="85%" alt="Per-class ROC curves for all models">
+</p>
+
+<p align="center">
+  <img src="results/kfold_confusion_avg.png" width="100%" alt="Confusion matrices summed across K folds">
+</p>
+
+More plots (feature importance, correlation before/after, per-class F1) are in [`results/`](results/). The full write-up is in [`report/project-report.pdf`](report/project-report.pdf).
+
 ---
 
 ## Key Engineering Decisions
@@ -140,7 +150,7 @@ SMOTE oversampling applied inside each K-fold training partition only — the va
 ## Project Structure
 
 ```
-DS203/
+vehicle-motion-classification/
 ├── step1_extract_features.py       # Feature extraction from frame pairs
 ├── step2_clean_features.py         # Temporal feature engineering
 ├── step3_prepare_splits.py         # Train/test split, FeatureCleaner, SMOTE
@@ -149,14 +159,11 @@ DS203/
 ├── step6_compare_methods.py        # Method comparison analysis
 ├── step7_roc_auc.py                # ROC-AUC evaluation
 ├── step8_inference.py              # Inference on unseen videos
-├── plot_correlation_matrices.py
-├── plot_roc_train_vs_test.py
-├── plot_train_vs_test_comparison.py
+├── plot_*.py, *.py                 # Plotting and analysis helpers
 ├── Processed_Video_Labels3.xlsx    # Manual frame annotations
-├── model_comparison.csv            # Single-split results
-├── kfold_summary.csv               # K-fold mean ± std results
-├── kfold_results.csv               # Per-fold detailed metrics
-└── GroupNo-26-24B0697-Manvi Gupta-4.pdf   # Full project report
+├── requirements.txt
+├── results/                        # All plots + model_comparison / kfold CSVs
+└── report/project-report.pdf       # Full project report
 ```
 
 ---
@@ -165,7 +172,7 @@ DS203/
 
 **Install dependencies**
 ```bash
-pip install numpy pandas scikit-learn scikit-image opencv-python scipy imbalanced-learn matplotlib seaborn joblib openpyxl
+pip install -r requirements.txt
 ```
 
 **Run the pipeline in order**
